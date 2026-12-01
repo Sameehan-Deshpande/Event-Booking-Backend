@@ -1,6 +1,6 @@
 from seatapi.database import Base
 from sqlalchemy.orm import Mapped,mapped_column,relationship
-from sqlalchemy import ForeignKey,CheckConstraint
+from sqlalchemy import ForeignKey,CheckConstraint,BigInteger, Column, Integer, String
 from datetime import datetime,timezone
 
 class Events(Base):
@@ -32,7 +32,7 @@ class Members(Base):
     __tablename__="members"
     id:Mapped[int]=mapped_column(primary_key=True)
     attendee_name:Mapped[str]
-    phone_number:Mapped[int]=mapped_column(unique=True)
+    phone_number:Mapped[int]=mapped_column(BigInteger, unique=True, index=True, nullable=False)
     role:Mapped[str]=mapped_column(default="member",server_default="member")
     hashed_password:Mapped[str]=mapped_column(server_default="")
 
