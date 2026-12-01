@@ -1,6 +1,9 @@
 import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from typing import Annotated
+from sqlalchemy.orm import Session
+from fastapi import Depends
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./database.db")
 
@@ -32,3 +35,6 @@ def get_session():
 
 def get_db_and_tables():
     Base.metadata.create_all(bind=engine)
+
+
+SessionDep = Annotated[Session, Depends(get_session)]
