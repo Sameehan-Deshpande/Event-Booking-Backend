@@ -5,7 +5,12 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from fastapi import Depends
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./database.db")
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    if os.getenv("VERCEL"):
+        raise RuntimeError("DATABASE_URL is not set in Vercel Environment Variables!")
+    DATABASE_URL = "sqlite:///./database.db"
 
 # Normalize postgres:// or postgresql:// to SQLAlchemy's psycopg v3 dialect
 if DATABASE_URL.startswith("postgres://"):
