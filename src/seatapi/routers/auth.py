@@ -31,5 +31,5 @@ def login(session:SessionDep,payload:MemberLogin):
     login=verify_password(payload.password,user.hashed_password)
     if not login:
         raise HTTPException(status_code=401,detail="Please check the password or phone number and try again",headers={"WWW-Authenticate": "Bearer"},)
-    token=create_access_token(member_id=user.id,role="member")
+    token=create_access_token(member_id=user.id,role=user.role)
     return Token(access_token=token,token_type="bearer")
