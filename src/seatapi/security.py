@@ -1,8 +1,12 @@
 from datetime import datetime,timedelta,timezone
 import jwt
 from pwdlib import PasswordHash
+import os
+from dotenv import load_dotenv
 
-SECRET_KEY = "change-this-to-a-long-random-secret-key-in-production"
+load_dotenv()
+
+SECRET_KEY = os.environ["SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
