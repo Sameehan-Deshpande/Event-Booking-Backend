@@ -14,7 +14,7 @@ class Category(str,Enum):
 class MemberRead(BaseModel):
     id:int
     attendee_name:str=Field(min_length=2)
-    time:datetime
+    
     phone_number:int=Field(ge=1_000_000_000, le=9_999_999_999)    
     model_config=ConfigDict(from_attributes=True)
 class EventCreate(BaseModel):
