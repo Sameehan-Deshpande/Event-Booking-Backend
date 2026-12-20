@@ -1,6 +1,6 @@
 from seatapi.database import Base
 from sqlalchemy.orm import Mapped,mapped_column,relationship
-from sqlalchemy import ForeignKey,CheckConstraint,BigInteger, Column, Integer, String
+from sqlalchemy import DateTime, ForeignKey,CheckConstraint,BigInteger, Column, Integer, String
 from datetime import datetime,timezone
 
 class Events(Base):
@@ -8,7 +8,8 @@ class Events(Base):
     __table_args__=(CheckConstraint("total_seats>0"),CheckConstraint("available_seats<=total_seats"),CheckConstraint("available_seats>=0"))
 
     id:Mapped[int]=mapped_column(primary_key=True)
-    creator_id:Mapped[int]=mapped_column(ForeignKey("members.id"))
+    creator_id:Mapped[int]
+    time:Mapped[datetime]=mapped_column(DateTime(timezone=True),nullable=False)
     title:Mapped[str]
     venue:Mapped[str]
     category:Mapped[str]
